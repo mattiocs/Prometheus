@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <title>Prometheus AI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080808;
+      color: #e8c66a;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 0 15px;
+      letter-spacing: 5px;
+      font-size: 23px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #8d815e;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .orb {
+      width: 145px;
+      height: 145px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f9e4a0, #9d7425 35%, #211708 72%);
+      box-shadow: 0 0 35px #b58b3540, inset 0 0 20px #f7d77b55;
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      50% { transform: scale(1.07); box-shadow: 0 0 55px #c79c5066; }
+    }
+
+    #status {
+      color: #a99a73;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .chat {
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 20px;
+    }
+
+    #answer {
+      min-height: 55px;
+      color: #eee1bf;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      background: #171717;
+      border: 1px solid #5e4b25;
+      border-radius: 14px;
+      padding: 15px;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      background: linear-gradient(135deg, #f1d78d, #a87925);
+      border: none;
+      border-radius: 14px;
+      padding: 0 20px;
+      color: #171007;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      color: #655b43;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>PROMETHEUS</header>
+  <div class="subtitle">IL TUO ASSISTENTE PERSONALE</div>
+
+  <main>
+    <div class="orb"></div>
+    <div id="status">In attesa di istruzioni</div>
+
+    <section class="chat">
+      <div id="answer">Buongiorno. Sono Prometheus. Come posso aiutarti?</div>
+    </section>
+  </main>
+
+  <div class="input-area">
+    <input id="message" placeholder="Parla con Prometheus..." />
+    <button onclick="sendMessage()">Invia</button>
+  </div>
+
+  <footer>PROMETHEUS AI · SYSTEM ONLINE</footer>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("message");
+      const answer = document.getElementById("answer");
+      const status = document.getElementById("status");
+      const message = input.value.trim();
+
+      if (!message) return;
+
+      answer.textContent = "Ho ricevuto: " + message +
+        "\n\nIl mio cervello AI verrà collegato nel prossimo passaggio.";
+
+      status.textContent = "Messaggio ricevuto";
+      input.value = "";
+    }
+  </script>
+
+</body>
+</html>
